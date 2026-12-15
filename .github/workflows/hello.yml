@@ -1,0 +1,23 @@
+# Workflow
+# should have a name
+name: Hello
+# on says when the workflow should trigger/run(gives indentation by tab)
+on:
+  workflow_dispatch: 
+# jobs (there can be one opr more than one jobs)
+# jobs should be under workflow
+# jobs is an object so needs indentation
+jobs:
+# first job give identation
+ say-hello:
+ # creates an ephemeral(temporary creates and then delete) container with ubuntu running
+ runs-on: ubuntu-latest
+ steps:
+    - name: say hello to everyone
+      run: echo "Hello Dosto"
+
+# steps
+# steps should be inside jobs
+
+# Actions
+# Actions should be inside steps
