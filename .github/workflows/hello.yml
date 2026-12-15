@@ -1,23 +1,31 @@
+
 # Workflow
 # should have a name
 name: Hello
-# on says when the workflow should trigger/run(gives indentation by tab)
+
+# on says when the workflow should trigger/run (defines the trigger)
+# workflow_dispatch means the workflow will run manually
 on:
-  workflow_dispatch: 
-# jobs (there can be one opr more than one jobs)
+  workflow_dispatch:
+
+# jobs (there can be one or more jobs)
 # jobs should be under workflow
-# jobs is an object so needs indentation
+# jobs is an object, so needs indentation
 jobs:
-# first job give identation
- say-hello:
- # creates an ephemeral(temporary creates and then delete) container with ubuntu running
-   runs-on: ubuntu-latest
-   steps:
-    - name: say hello to everyone
-      run: echo "Hello Dosto"
 
-# steps
-# steps should be inside jobs
+  # first job (give indentation)
+  say-hello:
 
-# Actions
-# Actions should be inside steps
+    # creates an ephemeral (temporary) GitHub-hosted runner
+    # ubuntu-latest means Ubuntu OS will be used to run this job
+    # the runner is temporary and will be deleted after execution
+    runs-on: ubuntu-latest
+
+    # steps
+    # steps should be inside jobs
+    steps:
+
+      # Actions
+      # Actions should be inside steps
+      - name: say hello to everyone
+        run: echo "Hello Dosto"
