@@ -11,8 +11,8 @@ jobs:
 # first job give identation
  say-hello:
  # creates an ephemeral(temporary creates and then delete) container with ubuntu running
- runs-on: ubuntu-latest
- steps:
+   runs-on: ubuntu-latest
+   steps:
     - name: say hello to everyone
       run: echo "Hello Dosto"
 
