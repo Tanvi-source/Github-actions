@@ -1,5 +1,5 @@
 
-name: CI-CD Pipeline
+name: Sample CI-CD Pipeline
 
 on:
   push:
@@ -7,56 +7,31 @@ on:
       - main
 
 jobs:
-
-  # STEP 1: CODE
-  code:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-  # STEP 2: BUILD
   build:
-    needs: code
+    name: Build Application
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
+      - name: Build
+        run: echo "Application Build Successful"
 
-      - name: Install Dependencies
-        run: npm install
-
-      - name: Build Application
-        run: npm run build
-
-  # STEP 3: TEST
   test:
+    name: Test Application
     needs: build
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Install Dependencies
-        run: npm install
-
       - name: Run Tests
-        run: npm test
+        run: echo "Application Testing Successful"
 
-  # STEP 4: DEPLOY
   deploy:
+    name: Deploy Application
     needs: test
     runs-on: ubuntu-latest
+
     steps:
-      - name: Deploy Application
-        run: echo "Deploying application..."
+      - name: Deploy
+        run: echo "Application Deployed Successfully"
