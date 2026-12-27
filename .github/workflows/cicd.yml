@@ -6,38 +6,57 @@ on:
     branches:
       - main
 
-  pull_request:
-    branches:
-      - main
-
 jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
 
+  # STEP 1: CODE
+  code:
+    runs-on: ubuntu-latest
     steps:
-      # 1. Download source code
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # 2. Setup Node.js
+  # STEP 2: BUILD
+  build:
+    needs: code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      # 3. Install dependencies
       - name: Install Dependencies
         run: npm install
 
-      # 4. Build application
       - name: Build Application
         run: npm run build
 
-      # 5. Run tests
+  # STEP 3: TEST
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Dependencies
+        run: npm install
+
       - name: Run Tests
         run: npm test
 
-      # 6. Deployment placeholder
-      - name: Deployment
-        if: github.event_name == 'push'
-        run: echo "Deploy application here"
+  # STEP 4: DEPLOY
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Application
+        run: echo "Deploying application..."
